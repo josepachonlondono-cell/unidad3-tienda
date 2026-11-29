@@ -1,0 +1,450 @@
+/*   mism paleta del formulario  de la unidad 2 */
+:root {
+  --crema: #FDF6E3;
+  --amarillo: #C8A800;
+  --amarillo-claro: #F4E7A6;
+  --morado: #4A0E5C;
+  --morado-claro: #EFE6F2;
+  --texto: #2B2230;
+  --gris: #6B6470;
+  --borde: #DDD3C0;
+  --error: #A32020;
+  --radio: 10px;
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--crema);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  color: var(--morado);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/*  arriba  dejo la marca y el acceso al carri to */
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--morado);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.encabezado__marca {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.encabezado__logo {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--amarillo);
+  color: var(--morado);
+  font-weight: 800;
+}
+
+.encabezado__nombre {
+  margin: 0;
+  font-weight: 700;
+}
+
+.encabezado__lema {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.encabezado__carrito {
+  color: var(--morado);
+  background: var(--amarillo);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/*  móvil primero: una columna,  en pantallas anchas catálogo + panel */
+.tienda {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.catalogo__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.producto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1rem;
+}
+
+.producto__categoria {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--morado);
+  background: var(--morado-claro);
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.producto h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.producto__descripcion {
+  margin: 0;
+  color: var(--gris);
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.producto__precio {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.producto__compra {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.producto__compra input {
+  width: 4.5rem;
+}
+
+/*  panel derecho, va  el carrito, envío y pago  */
+
+
+.pedido {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  align-self: start;
+}
+
+.paso {
+  border: none;
+  border-bottom: 1px solid var(--borde);
+  margin: 0 0 1rem;
+  padding: 0 0 1rem;
+  min-width: 0;
+}
+
+.paso legend,
+.paso h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--morado);
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+
+label {
+  display: block;
+  margin-top: 0.6rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--morado);
+}
+
+input,
+select {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--amarillo);
+  outline-offset: 1px;
+}
+
+/* el navegador marca el campo apenas el usuario lo toca, no antes   */
+
+
+input:user-invalid {
+  border-color: var(--error);
+}
+
+.boton {
+  font: inherit;
+  font-weight: 700;
+  color: var(--morado);
+  background: var(--amarillo);
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #B39600;
+}
+
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boton--secundario {
+  background: transparent;
+  color: var(--morado);
+  border: 1px solid var(--borde);
+  padding: 0.3rem 0.6rem;
+}
+
+#btn-pagar {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1.05rem;
+}
+
+.carrito {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carrito__linea {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 0.6rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--borde);
+}
+
+.carrito__nombre {
+  margin: 0;
+  font-weight: 600;
+}
+
+.carrito__controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carrito__controles input {
+  width: 4rem;
+  margin: 0;
+}
+
+.carrito__subtotal {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.resumen dd {
+  margin: 0;
+  text-align: right;
+}
+
+.resumen__total {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--morado);
+}
+
+
+
+.medios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.medio {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.medio input {
+  width: auto;
+  margin: 0;
+}
+
+.medio:has(input:checked) {
+  background: var(--amarillo-claro);
+  border-color: var(--amarillo);
+}
+
+.medio:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.campos-pago {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.campos-pago__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.nota {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+
+.aviso {
+  min-height: 1.5rem;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  color: var(--morado);
+}
+
+.errores {
+  background: #FBEAEA;
+  border-left: 4px solid var(--error);
+  color: var(--error);
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+.errores ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* lo q ve el cliente   cuando paga */
+.comprobante {
+  background: #fff;
+  border: 2px solid var(--amarillo);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+}
+
+.comprobante table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.comprobante th,
+.comprobante td {
+  text-align: left;
+  padding: 0.4rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.comprobante td:last-child,
+.comprobante th:last-child {
+  text-align: right;
+}
+
+.comprobante__datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.comprobante__datos dt {
+  font-weight: 700;
+  color: var(--morado);
+}
+
+
+
+.comprobante__datos dd {
+  margin: 0;
+}
+
+.pie {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--gris);
+  padding: 1rem;
+}
+
+/*  a  partir de 900px el panel  se pega a la derecha */
+@media (min-width: 900px) {
+  .tienda {
+    grid-template-columns: 1fr 380px;
+    align-items: start;
+  }
+
+  .pedido {
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+
+  .comprobante {
+    grid-column: 1 / -1;
+  }
+}

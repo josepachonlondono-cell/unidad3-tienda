@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tienda web de Coquito Amarillo S.A.S.: arma tu pedido, cotiza el envío, mira el total en tu moneda y paga.">
+  <title>Coquito Amarillo S.A. — Tienda</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+
+
+<body>
+  <header class="encabezado">
+    <div class="encabezado__marca">
+      <span class="encabezado__logo" aria-hidden="true">CA</span>
+      <div>
+        <p class="encabezado__nombre">Coquito Amarillo SAS</p>
+        <p class="encabezado__lema">Produtos de coco hechos en Colombia</p>
+      </div>
+    </div>
+    <a class="encabezado__carrito" href="#pedido">Carrito <span id="contador-carrito">0</span></a>
+  </header>
+
+
+
+  
+  <main class="tienda">
+    <!--   catálogo, las tarjetas las pinto desde app.js  -->
+    <section class="catalogo" aria-labelledby="titulo-catalogo">
+      <h1 id="titulo-catalogo">Catálogo</h1>
+      <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+      <div id="lista-productos" class="catalogo__lista"></div>
+    </section>
+
+
+
+    <aside id="pedido" class="pedido" aria-labelledby="titulo-pedido">
+      <h2 id="titulo-pedido" class="visualmente-oculto">Tu pedido</h2>
+
+      <section class="paso">
+        <h3>1. Tu carrito</h3>
+        <ul id="lineas-carrito" class="carrito"></ul>
+        <p id="carrito-vacio" class="nota">Todavía no has agregado productos.</p>
+      </section>
+
+      <form id="form-pedido">
+        <fieldset class="paso">
+          <legend>2. Datos de envío</legend>
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" minlength="3" required>
+
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" required>
+
+          <label for="pais">País de destino</label>
+          <select id="pais" name="pais" required disabled>
+            <option value="">Cargando países…</option>
+          </select>
+          <p id="estado-paises" class="nota"></p>
+
+          <label for="ciudad">Ciudad</label>
+          <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" required>
+
+          <label for="direccion">Direción</label>
+          <input id="direccion" name="direccion" type="text" autocomplete="street-address" minlength="5" required>
+        </fieldset>
+
+        <fieldset class="paso">
+          <legend>3. Resumen</legend>
+          <dl class="resumen">
+            <dt>Subtotal</dt><dd id="r-subtotal">—</dd>
+            <dt>Envío</dt><dd id="r-envio">—</dd>
+            <dt class="resumen__total">Total</dt><dd id="r-total" class="resumen__total">—</dd>
+            <dt>En tu moneda</dt><dd id="r-moneda">—</dd>
+          </dl>
+          <p id="r-detalle-envio" class="nota"></p>
+        </fieldset>
+
+
+
+        <fieldset class="paso">
+          <legend>4. Medio de pago</legend>
+          <div class="medios">
+            <label class="medio"><input type="radio" name="medio" value="tarjeta" checked> Tarjeta</label>
+            <label class="medio"><input type="radio" name="medio" value="pse"> PSE</label>
+            <label class="medio"><input type="radio" name="medio" value="contraentrega"> Contra entrega</label>
+          </div>
+
+          <label for="titular">Titular del pago</label>
+          <input id="titular" name="titular" type="text" autocomplete="cc-name" required>
+
+          <!-- campos  de cada medio,   solo queda activo el elegido -->
+          <fieldset class="campos-pago" data-medio="tarjeta">
+            <label for="numero">Número de tarjeta</label>
+            <input id="numero" name="numero" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4111 1111 1111 1111" required>
+            <div class="campos-pago__fila">
+              <div>
+                <label for="vencimiento">Vence (MM/AA)</label>
+                <input id="vencimiento" name="vencimiento" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="08/28" pattern="\d{2}/\d{2}" required>
+              </div>
+              <div>
+                <label for="cvv">CVV</label>
+                <input id="cvv" name="cvv" type="text" inputmode="numeric" autocomplete="cc-csc" pattern="\d{3,4}" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="campos-pago" data-medio="pse" hidden disabled>
+            <label for="banco">Banco</label>
+            <select id="banco" name="banco" required>
+              <option value="">Selecciona tu banco</option>
+            </select>
+            <label for="documento">Número de documento</label>
+            <input id="documento" name="documento" type="text" inputmode="numeric" pattern="\d{6,10}" required>
+          </fieldset>
+
+          <fieldset class="campos-pago" data-medio="contraentrega" hidden disabled>
+            <label for="telefono">Celular de contacto</label>
+            <input id="telefono" name="telefono" type="tel" inputmode="numeric" placeholder="3001234567" pattern="3\d{9}" required>
+          </fieldset>
+          <p id="nota-medios" class="nota"></p>
+        </fieldset>
+
+        <div id="errores" class="errores" role="alert" hidden></div>
+        <button id="btn-pagar" class="boton" type="submit" disabled>Pagar pedido</button>
+      </form>
+    </aside>
+
+    <section id="comprobante" class="comprobante" aria-labelledby="titulo-comprobante" hidden>
+      <h2 id="titulo-comprobante">Pedido confirmado</h2>
+      <div id="comprobante-contenido"></div>
+      <button id="btn-seguir" class="boton" type="button">Seguir comprando</button>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Lenguajes de Programación para la Web</p>
+    <p>Integrantes: Nataly Patiño, Dhayanna Ortega, José Pachón.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
